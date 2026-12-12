@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MINSIK, KIM — PORTFOLIO</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root {
+    --sky: #01418b;          /* 사진 속 하늘색 */
+    --sky-deep: #00336f;
+    --cloud-ink: #0b2e63;    /* 구름 위 글씨: 하늘을 어둡게 한 남색 */
+    --sun: #ffd23f;          /* 포인트: 햇살 노랑 */
+    --white: #ffffff;
+    --puffy: "Bagel Fat One", sans-serif;          /* 구름처럼 둥글고 통통한 제목용 */
+    --round: "Jua", sans-serif;                    /* 둥근 한글 */
+    --type: "Special Elite", "Courier New", monospace; /* 타자기 느낌의 작은 글씨 */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* 좌우 빈 곳: 구름과 비슷한 흰색에 옅은 종이 질감 */
+  body {
+    --fw: min(100vw, 480px);   /* 포스터 가로폭 */
+    min-height: 100vh;
+    font-family: var(--round);
+    color: var(--white);
+    background-color: #f3f6f9;
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.42  0 0 0 0 0.52  0 0 0 0.22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+      radial-gradient(ellipse at center, #f8fafc 0%, #edf1f5 100%);
+  }
+
+  /* 세로 포스터 한 장: 위아래로 꽉 차게 */
+  .frame {
+    width: var(--fw);
+    min-height: 100vh;
+    margin: 0 auto;
+    display: grid;
+    grid-template-rows: minmax(25vh, auto) 1fr;   /* 하늘 25% : 구름 75% */
+    background: #004d98;
+    box-shadow: 0 0 40px rgba(20, 50, 90, 0.18);
+    overflow: hidden;
+  }
+
+  /* 하늘 영역: 상단 바 + 이름 + 부제 */
+  .sky {
+    background: linear-gradient(var(--sky), #004d98);
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding: 0 24px 18px;
+  }
+  /* 상단 바: 왼쪽 이름(누르면 홈), 오른쪽 탭 */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 18px;
+    text-align: left;
+  }
+  .topbar a, .topbar .name { color: var(--white); text-decoration: none; transition: color .2s; }
+  .topbar .name { font-family: var(--puffy); font-size: 21px; }
+  .topbar nav { display: flex; gap: 20px; }
+  .topbar nav a { font-family: var(--round); font-size: 17px; }
+  .topbar nav a[aria-current] { border-bottom: 2px solid currentColor; }
+  .topbar a:hover { color: var(--sun); }
+
+  .kicker {
+    font-family: var(--round);
+    font-size: 18px;
+    letter-spacing: 0.42em;
+    margin: auto -0.42em 0 0;   /* 하늘 영역 안에서 아래쪽(구름 쪽)으로 붙임 */
+    padding-top: 22px;
+  }
+  .headline {
+    font-family: var(--puffy);
+    font-weight: 400;
+    line-height: 1.05;
+    white-space: nowrap;
+    margin-top: 6px;
+    text-shadow: 0 4px 18px rgba(0, 20, 60, 0.35);
+  }
+  .headline .comma { color: var(--sun); }
+  .subtitle { font-family: var(--round); font-size: 24px; margin-top: 6px; }
+  .subtitle em { font-style: normal; color: var(--sun); }
+
+  /* 구름 영역: 공연 정보 + 셋리스트를 구름 위에 바로 */
+  .cloud {
+    background: #f5f2ee url("img/cloud.jpg") center top / cover no-repeat;
+    color: var(--cloud-ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: calc(var(--fw) * 0.27) 24px 28px;
+  }
+  .info-block { width: 62%; }
+  .divider { border: none; border-top: 1.5px solid var(--cloud-ink); margin-bottom: 14px; }
+  .info {
+    font-family: var(--type);
+    font-style: italic;
+    font-size: 13.5px;
+    line-height: 1.75;
+  }
+
+  .setlist {
+    width: 100%;
+    margin-top: calc(var(--fw) * 0.2);
+    color: var(--cloud-ink);
+  }
+  .setlist h2 {
+    font-family: var(--puffy);
+    font-weight: 400;
+    font-size: 44px;
+    letter-spacing: 0.08em;
+    text-indent: 0.08em;   /* 자간으로 생기는 오른쪽 치우침 보정 */
+    line-height: 1;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--cloud-ink);
+  }
+  /* 세로 셋리스트: 한 줄에 번호 · 제목과 설명 · 화살표 */
+  .tracks { list-style: none; }
+  .tracks li { border-bottom: 2px solid var(--cloud-ink); }
+  .track {
+    display: grid;
+    grid-template-columns: 54px 1fr 28px;
+    align-items: center;
+    gap: 6px;
+    padding: 18px 10px 18px 6px;
+    color: var(--cloud-ink);
+    text-decoration: none;
+    text-align: left;
+    transition: background .2s, color .2s;
+  }
+  .track .no {
+    font-family: var(--puffy);
+    font-size: 30px;
+    line-height: 1;
+    color: #1d63d6;
+    transition: color .2s;
+  }
+  .track .title { display: block; font-family: var(--round); font-size: 27px; line-height: 1.15; }
+  /* 설명 1단계: 제목보다 작고 연하게 */
+  .track .sub {
+    display: block;
+    font-family: var(--round);
+    font-size: 17px;
+    line-height: 1.35;
+    margin-top: 4px;
+    opacity: 0.88;
+  }
+  /* 설명 2단계: 부연 설명은 더 작고 연하게 */
+  .track .note {
+    display: block;
+    font-family: var(--round);
+    font-size: 12.5px;
+    line-height: 1.5;
+    margin-top: 5px;
+    opacity: 0.6;
+  }
+  .track .go {
+    font-family: var(--round);
+    font-size: 24px;
+    justify-self: end;
+    transition: transform .2s;
+  }
+  .track:hover { background: var(--cloud-ink); color: var(--white); }
+  .track:hover .no { color: var(--sun); }
+  .track:hover .go { transform: translateX(4px); }
+
+  .outro {
+    font-family: var(--type);
+    font-size: 13.5px;
+    letter-spacing: 0.3em;
+    margin-right: -0.3em;
+    margin-top: 22px;
+  }
+</style>
+</head>
+<body>
+  <div class="frame" data-shift>
+    <section class="sky">
+      <header class="topbar">
+        <span class="name">김민식</span>
+        <nav>
+          <a href="index.html" aria-current="page">홈</a>
+          <a href="innatmang.html">인낫망</a>
+          <a href="activities.html">학업·활동</a>
+        </nav>
+      </header>
+      <p class="kicker">PORTFOLIO</p>
+      <h1 class="headline">MINSIK<span class="comma">,</span> KIM</h1>
+      <p class="subtitle">시도, 경험 <em>and</em> 다음</p>
+    </section>
+
+    <section class="cloud">
+      <div class="info-block">
+        <hr class="divider">
+        <p class="info">
+          since 2006......especially 2026<br>
+          in Korea Germanistik
+        </p>
+      </div>
+
+      <div class="setlist">
+        <h2>SETLIST</h2>
+        <ol class="tracks">
+          <li>
+            <a class="track" href="innatmang.html">
+              <span class="no">01</span>
+              <span>
+                <span class="title">인낫망</span>
+                <span class="sub">마르크스 중심의 사회학 계보</span>
+                <span class="note">C팀 강수이·김민식·윤지원<br>26-2 디지털인문학응용 팀 프로젝트</span>
+              </span>
+              <span class="go" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="track" href="activities.html">
+              <span class="no">02</span>
+              <span>
+                <span class="title">학업·활동</span>
+                <span class="sub">수강 과목 · 동아리 · 학회</span>
+              </span>
+              <span class="go" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+      <p class="outro">still directing.....</p>
+    </section>
+  </div>
+
+  <script>
+    // 큰 이름이 포스터 가로폭을 꽉 채우도록 글자 크기를 맞춤
+    function fitHeadline() {
+      const h = document.querySelector('.headline');
+      const w = document.querySelector('.sky').clientWidth - 48;
+      h.style.fontSize = '100px';
+      h.style.fontSize = (100 * w / h.scrollWidth) + 'px';
+    }
+    document.fonts.ready.then(fitHeadline);
+    window.addEventListener('resize', fitHeadline);
+
+  </script>
+  <script src="transition.js"></script>
+</body>
+</html>

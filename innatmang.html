@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>인낫망 — MINSIK, KIM</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root {
+    --cloud-white: #fbfcfd;   /* 홈 화면 전환 막과 같은 흰색: 구름이 이어지는 느낌 */
+    --cloud-ink: #0b2e63;
+    --blue: #1d63d6;
+    --line: rgba(11, 46, 99, 0.18);
+    --puffy: "Bagel Fat One", sans-serif;
+    --round: "Jua", sans-serif;
+    --type: "Special Elite", "Courier New", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--cloud-white);
+    color: var(--cloud-ink);
+    font-family: var(--round);
+    line-height: 1.7;
+    word-break: keep-all;
+  }
+  main {
+    width: min(100% - 48px, 680px);
+    margin: 0 auto;
+    padding: 18px 0 80px;
+  }
+
+  /* 상단 바: 왼쪽 이름(누르면 홈), 오른쪽 탭 */
+  .topbar { display: flex; justify-content: space-between; align-items: center; }
+  .topbar a, .topbar .name { color: var(--cloud-ink); text-decoration: none; transition: color .2s; }
+  .topbar .name { font-family: var(--puffy); font-size: 21px; }
+  .topbar nav { display: flex; gap: 20px; }
+  .topbar nav a { font-size: 17px; }
+  .topbar nav a[aria-current] { border-bottom: 2px solid currentColor; }
+  .topbar a:hover { color: var(--blue); }
+
+  /* 머리글: 홈 화면 셋리스트와 같은 위계 */
+  .head { margin-top: 48px; }
+  .head .no { font-family: var(--puffy); font-size: 26px; color: var(--blue); line-height: 1; }
+  .head h1 { font-family: var(--puffy); font-weight: 400; font-size: clamp(48px, 12vw, 72px); line-height: 1.1; margin-top: 8px; }
+  .head .sub { font-size: 20px; opacity: .88; margin-top: 6px; }
+  .head .note { font-size: 13.5px; opacity: .6; margin-top: 2px; }
+
+  /* 바로가기 */
+  .links { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+  .links a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 18px;
+    border: 2px solid var(--cloud-ink);
+    border-radius: 12px;
+    color: var(--cloud-ink);
+    text-decoration: none;
+    font-size: 17px;
+    line-height: 1.35;
+    transition: background .2s, color .2s;
+  }
+  .links a small { display: block; font-size: 12.5px; opacity: .6; }
+  .links a .arrow { font-size: 20px; }
+  .links a:hover { background: var(--cloud-ink); color: #fff; }
+
+  /* 본문 섹션 */
+  section { margin-top: 56px; }
+  section h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-family: var(--round);
+    font-weight: 400;
+    font-size: 26px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--cloud-ink);
+  }
+  section h2 .label { font-family: var(--type); font-size: 13px; letter-spacing: .15em; opacity: .55; }
+  /* 각 항목의 설명: 작고 조금 연하게 */
+  section p { font-size: 14.5px; margin-top: 16px; opacity: .78; }
+
+  .kq { list-style: none; }
+  .kq li { padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .kq .q { opacity: 1; margin-top: 0; display: flex; gap: 12px; font-size: 18.5px; line-height: 1.5; }
+  .kq .q b { font-family: var(--puffy); font-weight: 400; color: var(--blue); flex: none; }
+  .kq .a { margin-top: 8px; padding-left: 40px; }
+
+
+  @media (max-width: 520px) {
+    .links { grid-template-columns: 1fr; }
+    .kq .a { padding-left: 0; }
+  }
+</style>
+</head>
+<body>
+  <main data-shift>
+    <header class="topbar">
+      <span class="name">김민식</span>
+      <nav>
+        <a href="index.html">홈</a>
+          <a href="innatmang.html" aria-current="page">인낫망</a>
+        <a href="activities.html">학업·활동</a>
+      </nav>
+    </header>
+
+    <header class="head">
+      <p class="no">01</p>
+      <h1>인낫망</h1>
+      <p class="sub">마르크스 중심의 사회학 계보</p>
+      <p class="note">C팀 강수이·김민식·윤지원 · 26-2 디지털인문학응용 팀 프로젝트</p>
+    </header>
+
+    <nav class="links">
+      <a href="https://innatmang.ai.studio/" target="_blank" rel="noopener">
+        <span>인낫망 아카이브 사이트<small>완성한 웹 아카이브</small></span><span class="arrow">↗</span>
+      </a>
+      <a href="files/innatmang-final-presentation.pdf" target="_blank" rel="noopener">
+        <span>최종 발표 자료<small>PDF</small></span><span class="arrow">↗</span>
+      </a>
+    </nav>
+
+    <section>
+      <h2>추진 배경 <span class="label">BACKGROUND</span></h2>
+      <p>사회학 이론을 하나씩 따로 외우는 것만으로는 이론들이 역사적·개념적으로 어떻게 이어지는지 파악하기 어렵습니다. 그래서 흩어져 있는 사회학 사상사의 인물·저서·개념을 하나의 계보도로 구조화하기로 했습니다.</p>
+      <p>그 결과 마르크스를 중심으로 68개 노드(학자 12명, 저서 23권, 개념 24개, 사조 9개)를 갖춘 Neo4j 그래프 데이터베이스와 웹 아카이브를 만들었습니다. (2026년 9월 ~ 12월)</p>
+    </section>
+
+    <section>
+      <h2>핵심 질문 <span class="label">KEY QUESTIONS</span></h2>
+      <ol class="kq">
+        <li>
+          <p class="q"><b>Q1</b>마르크스의 지적 유산은 어떤 계보로 계승되고 변용되었는가?</p>
+          <p class="a">초기의 루카치와 그람시는 마르크스를 옹호하며 계승했고, 20세기 중후반의 프랑크푸르트학파·알튀세르·부르디외는 비판하며 계승하는 쪽으로 바뀌었습니다. 개념도 함께 변해 소외는 사물화와 도구적 이성으로, 이데올로기는 헤게모니로, 경제적 자본은 문화자본과 아비투스로 확장되었습니다.</p>
+        </li>
+        <li>
+          <p class="q"><b>Q2</b>사상가·쟁점·저서의 연결망에서 마르크스는 어떤 '지적 허브' 역할을 하는가?</p>
+          <p class="a">마르크스의 허브 점수는 26점으로, 공동 2위인 헤겔과 아도르노(7점)보다 약 3.7배 높습니다. 특히 《자본론》 같은 성숙기 저작이 후대 개념 변용의 출발점이 되었습니다.</p>
+        </li>
+        <li>
+          <p class="q"><b>Q3</b>독일 지적 전통은 현대 사회 이론에 어떻게 전유되고 변용되었는가?</p>
+          <p class="a">현대 사상가 8명은 독일 고전철학과 연결될 때 대부분 마르크스를 거쳤습니다. 루카치와 아도르노는 헤겔과, 벤야민은 독일 낭만주의와 직접 대결하며 독자적인 이론을 만들기도 했습니다.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>맡은 역할 <span class="label">MY PART</span></h2>
+      <p>팀원으로써 SEP·Britannica·Deutsche Biographie를 기준으로 개념과 인물, 저서에 대한 정보를 검증하고 스프레드 시트에 해당 정보를 기록하였습니다. Neo4j를 통해 온톨로지를 만드는 과정에서 필요한 사이퍼 쿼리를 기획한 노드들의 관계에 맞게 작성하였고 그를 바탕으로 온톨로지를 완성 시켰습니다. 또한 중간 발표를 맡아 기획안을 바탕으로 프로젝트의 진행 과정을 발표하였습니다.</p>
+    </section>
+  </main>
+  <script src="transition.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>학업·활동 — MINSIK, KIM</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root {
+    --sky: #01418b;
+    --cloud-ink: #0b2e63;
+    --blue: #1d63d6;
+    --white: #ffffff;
+    --puffy: "Bagel Fat One", sans-serif;
+    --round: "Jua", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* 좌우 빈 곳: 홈 화면과 같은 구름빛 흰색 */
+  body {
+    line-height: 1.6;
+    word-break: keep-all;
+    --fw: min(100vw, 480px);
+    min-height: 100vh;
+    font-family: var(--round);
+    color: var(--cloud-ink);
+    background-color: #f3f6f9;
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.42  0 0 0 0 0.52  0 0 0 0.22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+      radial-gradient(ellipse at center, #f8fafc 0%, #edf1f5 100%);
+  }
+
+  /* 홈 화면을 위아래로 뒤집은 세로 포스터: 구름이 거의 아래 끝까지, 맨 아래에 하늘 */
+  .frame {
+    width: var(--fw);
+    min-height: 100vh;
+    margin: 0 auto;
+    display: grid;
+    grid-template-rows: 1fr 5vh;   /* 구름이 거의 화면 끝까지 */
+    background: #004d98;
+    box-shadow: 0 0 40px rgba(20, 50, 90, 0.18);
+    overflow: hidden;
+  }
+  .cloud {
+    position: relative;
+    padding: 18px 24px calc(var(--fw) * 0.62);   /* 아래쪽 구름 가장자리(하늘이 보이는 곳)에는 글이 걸리지 않게 */
+  }
+  /* 홈 화면 구름 사진을 위아래로 뒤집은 이미지를 아래쪽에 깔고, 그 위는 같은 구름빛으로 채움
+     → 내용이 길어져도 구름 가장자리 크기가 변하지 않음 */
+  .cloud {
+    background: #f1f4f7 url("img/cloud-flip.jpg") center bottom / 100% auto no-repeat;
+  }
+  .cloud > * { position: relative; z-index: 1; }
+  .sky { background: linear-gradient(#004d98, var(--sky)); }
+
+  /* 상단 바: 구름 위라서 남색 글씨 */
+  .topbar { display: flex; justify-content: space-between; align-items: center; }
+  .topbar a, .topbar .name { color: var(--cloud-ink); text-decoration: none; transition: color .2s; }
+  .topbar .name { font-family: var(--puffy); font-size: 21px; }
+  .topbar nav { display: flex; gap: 20px; }
+  .topbar nav a { font-size: 17px; }
+  .topbar nav a[aria-current] { border-bottom: 2px solid currentColor; }
+  .topbar a:hover { color: var(--blue); }
+
+  /* 머리글: 인낫망 페이지와 같은 위계 */
+  .head { margin-top: 44px; }
+  .head .no { font-family: var(--puffy); font-size: 26px; color: var(--blue); line-height: 1; }
+  .head h1 { font-family: var(--puffy); font-weight: 400; font-size: clamp(44px, 12vw, 60px); line-height: 1.1; margin-top: 8px; }
+  .head .sub { font-size: 19px; opacity: .88; margin-top: 4px; }
+
+  section.part { margin-top: 44px; }
+  .part h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-weight: 400;
+    font-size: 24px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--cloud-ink);
+  }
+  .part h2 .label { font-family: "Special Elite", monospace; font-size: 12.5px; letter-spacing: .15em; opacity: .55; }
+  .part h3 { font-weight: 400; font-size: 18px; margin-top: 18px; }
+
+  /* 수강 과목: 과목명 + 유형 표시 */
+  .courses { list-style: none; margin-top: 8px; }
+  .courses li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(11, 46, 99, 0.15);
+    font-size: 15.5px;
+  }
+  .tag {
+    flex: none;
+    font-size: 12px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    border: 1.5px solid var(--cloud-ink);
+  }
+  .tag.core { background: var(--cloud-ink); color: var(--white); }
+
+  /* 동아리·학회·예정 활동 항목 */
+  .items { list-style: none; }
+  .items li { padding: 16px 0; border-bottom: 1px solid rgba(11, 46, 99, 0.15); }
+  .items .name { font-size: 18px; }
+  .items .meta { font-size: 13.5px; opacity: .7; margin-top: 2px; }
+  .items .desc { font-size: 14.5px; opacity: .78; margin-top: 6px; line-height: 1.65; }
+  .upcoming li { font-size: 16px; padding: 12px 0; }
+</style>
+</head>
+<body>
+  <div class="frame" data-shift>
+    <section class="cloud">
+      <header class="topbar">
+        <span class="name">김민식</span>
+        <nav>
+          <a href="index.html">홈</a>
+          <a href="innatmang.html">인낫망</a>
+          <a href="activities.html" aria-current="page">학업·활동</a>
+        </nav>
+      </header>
+      <header class="head">
+        <p class="no">02</p>
+        <h1>학업·활동</h1>
+        <p class="sub">수강 과목 · 동아리 · 학회</p>
+      </header>
+
+      <section class="part">
+        <h2>수강 과목 <span class="label">COURSES</span></h2>
+        <h3>2026년 1학기</h3>
+        <ul class="courses">
+          <li>독일어I <span class="tag core">학문의 기초</span></li>
+          <li>교양독일어I <span class="tag">교양</span></li>
+          <li>글쓰기 <span class="tag">교양</span></li>
+          <li>SW프로그래밍의기초 <span class="tag">교양</span></li>
+          <li>대중문화로보는일본문화론 <span class="tag">교양</span></li>
+          <li>감정과삶 <span class="tag">교양</span></li>
+          <li>1학년세미나I <span class="tag">교양</span></li>
+        </ul>
+        <h3>2026년 2학기</h3>
+        <ul class="courses">
+          <li>독일어II <span class="tag core">학문의 기초</span></li>
+          <li>교양독일어II <span class="tag">교양</span></li>
+          <li>Academic English I <span class="tag">교양</span></li>
+          <li>학문세계의탐구I <span class="tag">교양</span></li>
+          <li>디지털인문학응용 <span class="tag">교양</span></li>
+          <li>데이터과학과인공지능 <span class="tag">교양</span></li>
+          <li>생명과학의세계 <span class="tag">교양</span></li>
+          <li>1학년세미나II <span class="tag">교양</span></li>
+        </ul>
+      </section>
+
+      <section class="part">
+        <h2>동아리 <span class="label">CLUBS</span></h2>
+        <ul class="items">
+          <li>
+            <p class="name">abcd(아베체데) 밴드</p>
+            <p class="meta">독어독문학과 소모임 밴드 · 베이스 세션 · 16-1기, 16-2기</p>
+            <p class="desc">독어독문학과 소모임 밴드 abcd(아베체데)에서 베이스 세션으로 16-1기, 16-2기를 활동함. 16-1기에 연세대학교 독어독문학과 밴드 스콜과 연합공연, 16-2기에 abcd(아베체데) 겨울 정기공연 총 두 차례의 공연을 진행함.</p>
+          </li>
+          <li>
+            <p class="name">팬케이쿠(pankaku)</p>
+            <p class="meta">고려대학교 중앙 배구 동아리 · 26학년도 2학기~</p>
+            <p class="desc">고려대학교의 중앙 배구 동아리 팬케이쿠에 26학년도 2학기에 가입해서 활동 중.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="part">
+        <h2>학회 <span class="label">SOCIETY</span></h2>
+        <ul class="items">
+          <li>
+            <p class="name">아인토프</p>
+            <p class="meta">독일언어문화학회 · 2026학년도 1학기</p>
+            <p class="desc">독일언어문화학회 아인토프에서 2026학년도 1학기 A1반을 수강함.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="part">
+        <h2>예정 활동 <span class="label">NEXT</span></h2>
+        <ul class="items upcoming">
+          <li>독어독문학과 9대 학생회 &lt;Neu:n&gt; 재정사무국 부국장 활동 예정</li>
+          <li>abcd(아베체데) 밴드 17-1기 활동 예정</li>
+          <li>팬케이쿠 27학년도 1학기 활동 예정</li>
+        </ul>
+      </section>
+    </section>
+    <section class="sky"></section>
+  </div>
+  <script src="transition.js"></script>
+</body>
+</html>
